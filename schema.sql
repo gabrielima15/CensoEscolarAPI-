@@ -17,3 +17,14 @@ CREATE TABLE IF NOT EXISTS instituicoes_ensino (
     qt_mat_esp INTEGER DEFAULT 0,
     ativo INTEGER DEFAULT 1
 );
+
+CREATE TABLE cursos (
+    id SERIAL PRIMARY KEY,
+    co_entidade BIGINT NOT NULL,
+    id_area_curso_profissional INT,
+    no_curso_educ_profissional VARCHAR(255),
+    qt_mat_curso_tec_iftp INT DEFAULT 0
+);
+
+-- Índices para garantir que o JOIN não fique lento com o volume de dados
+CREATE INDEX idx_cursos_co_entidade ON cursos(co_entidade);
