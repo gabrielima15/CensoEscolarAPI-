@@ -264,7 +264,7 @@ def buscar_todas_instituicao(per_page, offset):
     cursor = conn.cursor()
 
     cursor.execute(
-        "SELECT * FROM instituicoes_ensino WHERE ativo = 1 LIMIT %s OFFSET %s",
+        "SELECT * FROM instituicoes_ensino WHERE ativo = 1 ORDER BY id_instituicao ASC LIMIT %s OFFSET %s",
         (per_page, offset)
     )
     rows = cursor.fetchall()

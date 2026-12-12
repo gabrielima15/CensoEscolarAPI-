@@ -1,19 +1,28 @@
-from repositorys.instituicaoRepository import buscar_todas_instituicao, row_to_instituicaoEnsino, buscar_por_id, \
-    instituicaoEnsino_schema, inserir_instituicao, atualizar_instituicao, desativar_instituicao
+from repositorys.instituicaoRepository import (
+    buscar_todas_instituicao,
+    row_to_instituicaoEnsino,
+    buscar_por_id,
+    inserir_instituicao,
+    atualizar_instituicao,
+    desativar_instituicao
+)
 from models.instituicaoEnsino import InstituicaoEnsinoSchema, InstituicaoEnsino
+
+instituicaoEnsino_schema = InstituicaoEnsinoSchema()
+instituicoesEnsino_schema = InstituicaoEnsinoSchema(many=True)
 
 
 def listar_instituicoes_paginadas(page, per_page):
     offset = (page - 1) * per_page
 
     rows, total_registros = buscar_todas_instituicao(per_page, offset)
-
     total_paginas = (total_registros + per_page - 1) // per_page
 
     instituicoes = [row_to_instituicaoEnsino(row) for row in rows]
 
+
     return {
-        "dados": InstituicaoEnsinoSchema(many=True).dump(instituicoes),
+        "dados": instituicoesEnsino_schema.dump(instituicoes),
         "paginacao": {
             "pagina_atual": page,
             "itens_por_pagina": per_page,

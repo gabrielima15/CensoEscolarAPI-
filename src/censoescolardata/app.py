@@ -1,7 +1,7 @@
 from helpers.application import app
-from controllers.instituicaoEnsinoController import instituicoes_bp
+from helpers.api import api
 
-app.register_blueprint(instituicoes_bp)
+api.init_app(app)
 
 
 if __name__ == "__main__":
