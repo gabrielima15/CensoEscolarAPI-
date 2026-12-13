@@ -1,0 +1,8 @@
+2026-12-13 13:23:30,808 - WARNING - Falha ao desativar: instituição id=121410 não encontrada ou já inativa.
+2026-12-13 13:23:30,808 - WARNING - HTTP 404: Instituição id=121410 não encontrada ou já deletada
+2026-12-13 13:24:10,702 - INFO - Nova instituição criada: id=121411, co_entidade=25000001.
+2026-12-13 13:24:10,702 - INFO - Instituição cadastrada com sucesso.
+2026-12-13 13:24:25,974 - INFO - Instituição id=121411 atualizada (22 campos processados).
+2026-12-13 13:24:25,976 - INFO - Instituição id=121411 atualizada com sucesso.
+2026-12-13 13:24:30,008 - INFO - Instituição id=121411 marcada como inativa (soft delete).
+2026-12-13 13:24:30,008 - INFO - Instituição id=121411 desativada.

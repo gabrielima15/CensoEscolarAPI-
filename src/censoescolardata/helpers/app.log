@@ -1,0 +1,39 @@
+2026-12-12 21:27:01,203 - INFO - Listando Instituições - pág. 1 (10 itens)
+2026-12-12 21:27:19,173 - INFO - Instituição id=2 consultada.
+2026-12-12 21:31:40,935 - INFO - Listando Cursos - pág. 1 (10 itens)
+2026-12-12 21:31:54,740 - INFO - Curso id=2 consultado.
+2026-12-12 21:32:48,719 - INFO - Curso cadastrado com sucesso.
+2026-12-12 21:33:00,406 - INFO - Listando Cursos - pág. 1 (10 itens)
+2026-12-12 21:33:29,578 - INFO - Curso id=319 atualizado com sucesso.
+2026-12-12 21:33:36,890 - INFO - Curso id=319 deletado.
+2026-12-12 21:34:48,933 - INFO - Instituição cadastrada com sucesso.
+2026-12-12 21:35:11,184 - INFO - Instituição id=242817 consultada.
+2026-12-12 21:35:22,636 - INFO - Instituição id=242817 atualizada com sucesso.
+2026-12-12 21:35:28,741 - INFO - Instituição id=242817 desativada.
+2026-12-12 21:38:24,997 - INFO - Indicadores de infraestrutura consultados para co_uf=25.
+2026-12-12 21:39:31,026 - WARNING - HTTP 404: Nenhuma instituição encontrada para o município 3
+2026-12-12 21:48:50,037 - INFO - Resumo consultado para co_municipio=2100055.
+2026-12-13 12:22:32,537 - INFO - Indicadores de infraestrutura consultados para co_uf=25.
+2026-12-13 12:22:39,321 - INFO - Listando Instituições - pág. 1 (10 itens)
+2026-12-13 12:22:43,451 - INFO - Instituição id=4 consultada.
+2026-12-13 12:22:51,979 - WARNING - HTTP 400: {'laboratorio_informatica': ['Unknown field.']}
+2026-12-13 12:23:38,880 - WARNING - HTTP 400: {'laboratorio_informatica': ['Unknown field.']}
+2026-12-13 12:23:55,258 - WARNING - HTTP 400: {'laboratorio_informatica': ['Unknown field.']}
+2026-12-13 12:24:06,489 - WARNING - HTTP 400: {'laboratorio_informatica': ['Unknown field.']}
+2026-12-13 12:51:00,232 - INFO - Instituição cadastrada com sucesso.
+2026-12-13 12:51:37,971 - INFO - Instituição id=121409 atualizada com sucesso.
+2026-12-13 12:51:45,278 - INFO - Instituição id=121409 desativada.
+2026-12-13 12:52:17,547 - WARNING - HTTP 404: Instituição id=121409 não encontrada
+2026-12-13 12:52:50,524 - INFO - Indicadores de infraestrutura consultados para co_uf=25.
+2026-12-13 12:53:27,816 - WARNING - HTTP 404: Nenhuma instituição encontrada para o município 5
+2026-12-13 12:54:05,457 - INFO - Resumo consultado para co_municipio=2100055.
+2026-12-13 12:54:35,948 - INFO - Resumo consultado para co_municipio=2100055.
+2026-12-13 12:54:45,863 - INFO - Listando Cursos - pág. 1 (10 itens)
+2026-12-13 12:54:51,455 - INFO - Curso id=100 consultado.
+2026-12-13 12:55:04,094 - INFO - Curso cadastrado com sucesso.
+2026-12-13 12:55:26,741 - INFO - Curso id=23067 atualizado com sucesso.
+2026-12-13 12:55:31,551 - INFO - Curso id=23067 deletado.
+2026-12-13 13:12:55,228 - INFO - Resumo calculado para co_municipio=2100055: 107 escolas, 27769 matrículas.
+2026-12-13 13:12:55,229 - INFO - Resumo consultado para co_municipio=2100055.
+2026-12-13 13:13:48,387 - INFO - Listando Instituições - pág. 1 (10 itens)
+2026-12-13 13:13:48,412 - INFO - Instituições recuperadas: 10 de 121408 (pág. 1/12141).
