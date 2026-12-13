@@ -1,0 +1,10 @@
+2026-12-13 13:17:15,173 - INFO - Logger inicializado. Gravando em: C:\Users\Gabriel\PycharmProjects\CensoEscolarData\src\censoescolardata\logs\app.log
+2026-12-13 13:17:21,290 - INFO - Listando Instituições - pág. 1 (10 itens)
+2026-12-13 13:17:21,374 - INFO - Instituições recuperadas: 10 de 121408 (pág. 1/12141).
+2026-12-13 13:17:26,303 - INFO - Instituição id=4 consultada.
+2026-12-13 13:17:34,858 - INFO - Nova instituição criada: id=121410, co_entidade=25000001.
+2026-12-13 13:17:34,859 - INFO - Instituição cadastrada com sucesso.
+2026-12-13 13:17:56,310 - INFO - Instituição id=121410 atualizada (22 campos processados).
+2026-12-13 13:17:56,312 - INFO - Instituição id=121410 atualizada com sucesso.
+2026-12-13 13:18:00,749 - INFO - Instituição id=121410 marcada como inativa (soft delete).
+2026-12-13 13:18:00,750 - INFO - Instituição id=121410 desativada.

@@ -1,136 +1,79 @@
+from helpers.database import db
+from helpers.logger import logger
 from models.Cursos import Curso
-from helpers.database import get_connection
-
-COLUNAS_CURSO = """
-    c.id,
-    c.co_entidade,
-    c.id_area_curso_profissional,
-    c.no_curso_educ_profissional,
-    c.qt_mat_curso_tec_iftp
-"""
-
-
-def row_to_curso(row):
-    return Curso(
-        id=row[0],
-        co_entidade=row[1],
-        id_area_curso_profissional=row[2],
-        no_curso_educ_profissional=row[3],
-        qt_mat_curso_tec_iftp=row[4]
-    )
+from models.instituicaoEnsino import InstituicaoEnsino
 
 
 def existe_instituicao_por_co_entidade(co_entidade):
-    conn = get_connection()
-    with conn.cursor() as cursor:
-        cursor.execute(
-            "SELECT 1 FROM instituicoes_ensino WHERE co_entidade = %s AND ativo = 1 LIMIT 1",
-            (co_entidade,)
-        )
-        return cursor.fetchone() is not None
+    return (
+        db.session.query(InstituicaoEnsino.id_instituicao)
+        .filter(InstituicaoEnsino.co_entidade == co_entidade, InstituicaoEnsino.ativo == 1)
+        .first()
+        is not None
+    )
 
 
-def buscar_todos_cursos(per_page, offset):
-    conn = get_connection()
-    with conn.cursor() as cursor:
-        cursor.execute(
-            f"""
-            SELECT {COLUNAS_CURSO}
-            FROM cursos c
-            ORDER BY c.id ASC
-            LIMIT %s OFFSET %s
-            """,
-            (per_page, offset)
-        )
-        rows = cursor.fetchall()
-
-        cursor.execute("SELECT COUNT(*) FROM cursos")
-        total_registros = cursor.fetchone()[0]
-
-    return rows, total_registros
+def buscar_todos_cursos(page, per_page):
+    paginacao = (
+        db.session.query(Curso)
+        .order_by(Curso.id.asc())
+        .paginate(page=page, per_page=per_page, error_out=False)
+    )
+    return paginacao.items, paginacao.total, paginacao.pages
 
 
 def buscar_curso_por_id(id):
-    conn = get_connection()
-    with conn.cursor() as cursor:
-        cursor.execute(
-            f"SELECT {COLUNAS_CURSO} FROM cursos c WHERE c.id = %s",
-            (id,)
-        )
-        return cursor.fetchone()
+    return db.session.query(Curso).filter(Curso.id == id).first()
 
 
-def buscar_cursos_por_co_entidade(co_entidade, per_page, offset):
-    conn = get_connection()
-    with conn.cursor() as cursor:
-        cursor.execute(
-            f"""
-            SELECT {COLUNAS_CURSO}
-            FROM cursos c
-            WHERE c.co_entidade = %s
-            ORDER BY c.no_curso_educ_profissional ASC
-            LIMIT %s OFFSET %s
-            """,
-            (co_entidade, per_page, offset)
-        )
-        rows = cursor.fetchall()
-
-        cursor.execute(
-            "SELECT COUNT(*) FROM cursos WHERE co_entidade = %s",
-            (co_entidade,)
-        )
-        total_registros = cursor.fetchone()[0]
-
-    return rows, total_registros
+def buscar_cursos_por_co_entidade(co_entidade, page, per_page):
+    paginacao = (
+        db.session.query(Curso)
+        .filter(Curso.co_entidade == co_entidade)
+        .order_by(Curso.no_curso_educ_profissional.asc())
+        .paginate(page=page, per_page=per_page, error_out=False)
+    )
+    return paginacao.items, paginacao.total, paginacao.pages
 
 
 def inserir_curso(dados):
-    conn = get_connection()
     try:
-        with conn.cursor() as cursor:
-            cursor.execute("""
-                INSERT INTO cursos (
-                    co_entidade, id_area_curso_profissional,
-                    no_curso_educ_profissional, qt_mat_curso_tec_iftp
-                )
-                VALUES (%s, %s, %s, %s)
-                RETURNING id;
-            """, (
-                dados['co_entidade'],
-                dados.get('id_area_curso_profissional'),
-                dados['no_curso_educ_profissional'],
-                dados.get('qt_mat_curso_tec_iftp', 0)
-            ))
-            novo_id = cursor.fetchone()[0]
-        conn.commit()
-        return novo_id
-    except Exception:
-        conn.rollback()
+        novo_curso = Curso(**dados)
+        db.session.add(novo_curso)
+        db.session.commit()
+        return novo_curso
+    except Exception as e:
+        db.session.rollback()
+        logger.error(f"Erro ao inserir curso no banco: {e}", exc_info=True)
         raise
 
 
 def atualizar_curso(id, dados):
-    conn = get_connection()
-    try:
-        with conn.cursor() as cursor:
-            cursor.execute("""
-                UPDATE cursos
-                SET co_entidade = %s,
-                    id_area_curso_profissional = %s,
-                    no_curso_educ_profissional = %s,
-                    qt_mat_curso_tec_iftp = %s
-                WHERE id = %s
-            """, (
-                dados['co_entidade'],
-                dados.get('id_area_curso_profissional'),
-                dados['no_curso_educ_profissional'],
-                dados.get('qt_mat_curso_tec_iftp', 0),
-                id
-            ))
+    curso = buscar_curso_por_id(id)
+    if not curso:
+        return None
 
-            linhas_afetadas = cursor.rowcount
-        conn.commit()
-        return linhas_afetadas
-    except Exception:
-        conn.rollback()
+    try:
+        for campo, valor in dados.items():
+            setattr(curso, campo, valor)
+        db.session.commit()
+        return curso
+    except Exception as e:
+        db.session.rollback()
+        logger.error(f"Erro ao atualizar curso id={id}: {e}", exc_info=True)
+        raise
+
+
+def deletar_curso(id):
+    curso = buscar_curso_por_id(id)
+    if not curso:
+        return False
+
+    try:
+        db.session.delete(curso)
+        db.session.commit()
+        return True
+    except Exception as e:
+        db.session.rollback()
+        logger.error(f"Erro ao deletar curso id={id}: {e}", exc_info=True)
         raise
