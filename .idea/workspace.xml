@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3716fb68-a554-4f73-8ff6-0a88cdc33382" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "gabrielima15"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/gabrielima15/CensoEscolarAPI-.git",
+    "accountId": "c7d00112-6fea-4512-862e-620ca4951c77"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.2600884612046328" />
+      <entry key="MS500" value="2.358646615118287" />
+      <entry key="S2" value="5.479848846609278" />
+      <entry key="S5" value="8.0697070500842" />
+      <entry key="S10" value="9.37461685685724" />
+      <entry key="S30" value="10.417774493736522" />
+      <entry key="S60" value="10.710552887240844" />
+      <entry key="M2" value="11.244047859454165" />
+      <entry key="M5" value="15.339391880245287" />
+      <entry key="M10" value="20.807706952971337" />
+      <entry key="M15" value="23.84472335760346" />
+      <entry key="M30" value="27.813255036240708" />
+      <entry key="H1" value="30.233267765195144" />
+      <entry key="H2" value="31.57033887933207" />
+      <entry key="H4" value="32.273204259001666" />
+      <entry key="D1" value="32.87717124319266" />
+      <entry key="W1" value="32.98241104202414" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.1821721888906005" />
+      <entry key="MS500" value="2.3321648242382613" />
+      <entry key="S2" value="5.461128469966269" />
+      <entry key="S5" value="8.05651115553561" />
+      <entry key="S10" value="9.366390772681267" />
+      <entry key="S30" value="10.414573618533742" />
+      <entry key="S60" value="10.708886961938452" />
+      <entry key="M2" value="11.243173271900433" />
+      <entry key="M5" value="15.338932410149289" />
+      <entry key="M10" value="20.807404096970153" />
+      <entry key="M15" value="23.844494303421254" />
+      <entry key="M30" value="27.81312273714707" />
+      <entry key="H1" value="30.233196189086943" />
+      <entry key="H2" value="31.57030159103722" />
+      <entry key="H4" value="32.27318522038189" />
+      <entry key="D1" value="32.87716801358132" />
+      <entry key="W1" value="32.98241057924429" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NcXLNUNucxk3Wj0DP7VrYJfepQ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "postgres",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-34611be1ca5a-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.206" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3716fb68-a554-4f73-8ff6-0a88cdc33382" name="Changes" comment="" />
+      <created>1797547272331</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797547272331</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
