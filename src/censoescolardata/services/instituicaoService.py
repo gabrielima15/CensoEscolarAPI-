@@ -1,5 +1,5 @@
 from repositorys.instituicaoRepository import buscar_todas_instituicao, row_to_instituicaoEnsino, buscar_por_id, \
-    instituicaoEnsino_schema, inserir_instituicao, atualizar_instituicao, desativar_instituicao
+instituicaoEnsino_schema, inserir_instituicao, atualizar_instituicao, desativar_instituicao
 from models.instituicaoEnsino import InstituicaoEnsinoSchema, InstituicaoEnsino
 
 

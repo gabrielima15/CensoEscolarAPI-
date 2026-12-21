@@ -1,5 +1,3 @@
-
-
 from models.instituicaoEnsino import InstituicaoEnsinoSchema, InstituicaoEnsino
 from helpers.database import get_connection
 
@@ -26,13 +24,12 @@ def row_to_instituicaoEnsino(row):
     )
 
 
-
 def estrutura_tabela():
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS instituicoes_ensino (
-            id_instituicao INTEGER PRIMARY KEY AUTOINCREMENT,
+            id_instituicao SERIAL PRIMARY KEY,
             co_entidade INTEGER NOT NULL DEFAULT 0,
             no_entidade TEXT NOT NULL DEFAULT '',
             no_uf TEXT NOT NULL DEFAULT '',
@@ -52,6 +49,7 @@ def estrutura_tabela():
         );
     """)
     conn.commit()
+    cursor.close()
 
 
 def buscar_todas_instituicao(per_page, offset):
@@ -59,7 +57,7 @@ def buscar_todas_instituicao(per_page, offset):
     cursor = conn.cursor()
 
     cursor.execute(
-        "SELECT * FROM instituicoes_ensino WHERE ativo = 1 LIMIT ? OFFSET ?",
+        "SELECT * FROM instituicoes_ensino WHERE ativo = 1 ORDER BY id_instituicao LIMIT %s OFFSET %s",
         (per_page, offset)
     )
     rows = cursor.fetchall()
@@ -67,16 +65,18 @@ def buscar_todas_instituicao(per_page, offset):
     cursor.execute("SELECT COUNT(*) FROM instituicoes_ensino WHERE ativo = 1")
     total_registros = cursor.fetchone()[0]
 
-    conn.close()
+    cursor.close()
     return rows, total_registros
+
 
 def buscar_por_id(id):
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM instituicoes_ensino WHERE id_instituicao = ? AND ativo = 1", (id,))
+    cursor.execute("SELECT * FROM instituicoes_ensino WHERE id_instituicao = %s AND ativo = 1", (id,))
     row = cursor.fetchone()
-    conn.close()
+    cursor.close()
     return row
+
 
 def inserir_instituicao(dados):
     conn = get_connection()
@@ -86,7 +86,8 @@ def inserir_instituicao(dados):
             co_entidade, no_entidade, no_uf, sg_uf, co_uf,
             no_municipio, co_municipio, nu_ano_censo, qt_mat_bas, qt_mat_inf,
             qt_mat_fund, qt_mat_med, qt_mat_prof, qt_mat_eja, qt_mat_esp
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        RETURNING id_instituicao
     """, (
         dados['co_entidade'], dados['no_entidade'], dados['no_uf'],
         dados['sg_uf'], dados['co_uf'], dados['no_municipio'],
@@ -96,21 +97,22 @@ def inserir_instituicao(dados):
         dados.get('qt_mat_prof', 0), dados.get('qt_mat_eja', 0),
         dados.get('qt_mat_esp', 0)
     ))
-    novo_id = cursor.lastrowid
+    novo_id = cursor.fetchone()[0]
     conn.commit()
-    conn.close()
+    cursor.close()
     return novo_id
+
 
 def atualizar_instituicao(id, dados):
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("""
         UPDATE instituicoes_ensino SET
-            co_entidade = ?, no_entidade = ?, no_uf = ?, sg_uf = ?, co_uf = ?,
-            no_municipio = ?, co_municipio = ?, nu_ano_censo = ?, qt_mat_bas = ?,
-            qt_mat_inf = ?, qt_mat_fund = ?, qt_mat_med = ?, qt_mat_prof = ?,
-            qt_mat_eja = ?, qt_mat_esp = ?
-        WHERE id_instituicao = ? AND ativo = 1
+            co_entidade = %s, no_entidade = %s, no_uf = %s, sg_uf = %s, co_uf = %s,
+            no_municipio = %s, co_municipio = %s, nu_ano_censo = %s, qt_mat_bas = %s,
+            qt_mat_inf = %s, qt_mat_fund = %s, qt_mat_med = %s, qt_mat_prof = %s,
+            qt_mat_eja = %s, qt_mat_esp = %s
+        WHERE id_instituicao = %s AND ativo = 1
     """, (
         dados['co_entidade'], dados['no_entidade'], dados['no_uf'],
         dados['sg_uf'], dados['co_uf'], dados['no_municipio'],
@@ -123,14 +125,15 @@ def atualizar_instituicao(id, dados):
     ))
     linhas_afetadas = cursor.rowcount
     conn.commit()
-    conn.close()
+    cursor.close()
     return linhas_afetadas
+
 
 def desativar_instituicao(id):
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute("UPDATE instituicoes_ensino SET ativo = 0 WHERE id_instituicao = ? AND ativo = 1", (id,))
+    cursor.execute("UPDATE instituicoes_ensino SET ativo = 0 WHERE id_instituicao = %s AND ativo = 1", (id,))
     linhas_afetadas = cursor.rowcount
     conn.commit()
-    conn.close()
+    cursor.close()
     return linhas_afetadas
